@@ -1,0 +1,189 @@
+/* Handcrafted Paper, Tartan Plaid, Vinyl, Calendar Grid & Torn Edge Textures */
+
+/* 1. Vintage Burgundy Matte Paper with subtle vignette & print grain */
+.bg-burgundy-paper {
+  background-color: var(--burgundy-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(135, 59, 66, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(36, 9, 13, 0.55) 0%, transparent 60%);
+  color: var(--offwhite);
+}
+
+/* 2. Crumpled Dark Wine Paper (inspired by Reference 3 top banner) */
+.bg-crumpled-wine {
+  background-color: var(--wine-dark);
+  background-image:
+    linear-gradient(127deg, rgba(255, 248, 239, 0.03) 0%, transparent 32%, rgba(0, 0, 0, 0.24) 52%, transparent 72%, rgba(255, 248, 239, 0.025) 100%),
+    linear-gradient(38deg, rgba(135, 59, 66, 0.18) 0%, transparent 45%, rgba(20, 4, 7, 0.35) 75%, transparent 100%),
+    radial-gradient(circle at 50% 45%, rgba(84, 24, 32, 0.88) 0%, var(--wine-dark) 82%);
+  color: var(--offwhite);
+}
+
+/* 3. Deep Burgundy Woven Tartan Plaid (Reference 3 — Love Letter spread) */
+.bg-plaid-burgundy {
+  background-color: #4f151d;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 248, 239, 0.14) 0px,
+      rgba(255, 248, 239, 0.14) 1px,
+      transparent 1px,
+      transparent 28px,
+      rgba(23, 19, 19, 0.28) 28px,
+      rgba(23, 19, 19, 0.28) 42px,
+      transparent 42px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 239, 0.14) 0px,
+      rgba(255, 248, 239, 0.14) 1px,
+      transparent 1px,
+      transparent 28px,
+      rgba(23, 19, 19, 0.28) 28px,
+      rgba(23, 19, 19, 0.28) 42px,
+      transparent 42px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(182, 106, 105, 0.16) 0px,
+      rgba(182, 106, 105, 0.16) 6px,
+      transparent 6px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(182, 106, 105, 0.16) 0px,
+      rgba(182, 106, 105, 0.16) 6px,
+      transparent 6px,
+      transparent 56px
+    );
+}
+
+/* 4. Warm Cream & Camel-Burgundy Plaid (Reference 3 — Scrapbook Binder Clip spread) */
+.bg-plaid-cream {
+  background-color: var(--cream-warm);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(135, 59, 66, 0.14) 0px,
+      rgba(135, 59, 66, 0.14) 8px,
+      transparent 8px,
+      transparent 34px,
+      rgba(84, 24, 32, 0.12) 34px,
+      rgba(84, 24, 32, 0.12) 36px,
+      transparent 36px,
+      transparent 64px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(135, 59, 66, 0.14) 0px,
+      rgba(135, 59, 66, 0.14) 8px,
+      transparent 8px,
+      transparent 34px,
+      rgba(84, 24, 32, 0.12) 34px,
+      rgba(84, 24, 32, 0.12) 36px,
+      transparent 36px,
+      transparent 64px
+    );
+}
+
+/* 5. Architectural Calendar Grid Paper (Reference 1 — Tilted Grid) */
+.bg-calendar-grid {
+  background-color: var(--offwhite);
+  background-image:
+    linear-gradient(to right, rgba(57, 18, 24, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 18, 24, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* 6. Vintage Off-White Stationery Paper */
+.bg-cream-paper {
+  background-color: var(--offwhite);
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(239, 224, 203, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 82%, rgba(239, 224, 203, 0.45) 0%, transparent 50%);
+  color: var(--charcoal);
+}
+
+/* Subtle Print Film Grain Overlay (SVG data URI, non-interactive) */
+.film-grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Classic Polaroid Frame */
+.polaroid-frame {
+  background: var(--offwhite);
+  padding: 0.7rem 0.7rem 2.15rem;
+  box-shadow: var(--shadow-polaroid);
+  border: 1px solid rgba(57, 18, 24, 0.08);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.polaroid-frame:hover {
+  box-shadow:
+    0 20px 36px -12px rgba(23, 19, 19, 0.52),
+    0 4px 10px rgba(23, 19, 19, 0.22);
+}
+
+.polaroid-caption {
+  font-family: var(--font-handwriting);
+  color: var(--ink-brown);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin-top: 0.55rem;
+  text-align: center;
+}
+
+/* Torn Paper Horizontal Edge Helper */
+.torn-edge-top {
+  position: relative;
+}
+.torn-edge-top::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 15px;
+  background: inherit;
+  z-index: 0;
+  clip-path: polygon(
+    0% 100%, 2% 28%, 5% 75%, 8% 18%, 11% 62%, 14% 25%, 18% 82%, 21% 32%,
+    25% 72%, 29% 14%, 33% 68%, 37% 30%, 41% 85%, 45% 22%, 49% 65%, 53% 35%,
+    57% 80%, 61% 20%, 65% 70%, 69% 28%, 73% 78%, 77% 16%, 81% 64%, 85% 30%,
+    89% 82%, 93% 24%, 97% 72%, 100% 35%, 100% 100%
+  );
+  pointer-events: none;
+}
+
+/* Vintage Washi / Masking Tape Strip */
+.washi-tape {
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  background: rgba(244, 232, 217, 0.72);
+  border-left: 1px dashed rgba(84, 24, 32, 0.18);
+  border-right: 1px dashed rgba(84, 24, 32, 0.18);
+  box-shadow: 0 2px 5px rgba(23, 19, 19, 0.15);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+  z-index: 5;
+}
+.washi-tape--burgundy {
+  background: rgba(182, 106, 105, 0.58);
+}
+
+/* B&W Vintage Photographic Filter */
+.photo-bw {
+  filter: grayscale(100%) contrast(1.06) brightness(0.98);
+}
+.photo-warm {
+  filter: sepia(12%) saturate(0.92) contrast(1.04);
+}

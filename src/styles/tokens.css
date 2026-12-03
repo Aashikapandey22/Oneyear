@@ -1,0 +1,44 @@
+:root {
+  /* Core Palette — Matching Reference Images & Brand Specification */
+  --burgundy-deep: #541820;
+  --wine-dark: #391218;
+  --wine-shadow: #24090d;
+  --crimson-muted: #873b42;
+  --rose-dusty: #b66a69;
+  --rose-blush: #d9a09f;
+  --cream-warm: #f4e8d9;
+  --offwhite: #fff8ef;
+  --paper-aged: #efe0cb;
+  --charcoal: #171313;
+  --ink-brown: #2e1d1d;
+  --slate-blue: #3c587c;
+  --slate-blue-light: #5c7da4;
+  --gold-antique: #c89d54;
+
+  /* Typography */
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Caveat', cursive;
+  --font-handwriting: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation & Shadows — Tactile paper shadows, never neon glow */
+  --shadow-polaroid:
+    0 12px 26px -10px rgba(23, 19, 19, 0.42),
+    0 2px 6px rgba(23, 19, 19, 0.18);
+  --shadow-paper:
+    0 18px 40px -16px rgba(23, 19, 19, 0.48),
+    0 1px 3px rgba(23, 19, 19, 0.14);
+  --shadow-seal:
+    0 6px 12px rgba(23, 19, 19, 0.45),
+    inset 0 2px 3px rgba(255, 248, 239, 0.25),
+    inset 0 -3px 5px rgba(28, 4, 8, 0.55);
+
+  /* Layout */
+  --container-max: 1200px;
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --section-pad-x: clamp(1.1rem, 4vw, 3rem);
+  --radius-paper: 2px;
+  --radius-soft: 6px;
+}

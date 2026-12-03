@@ -1,0 +1,224 @@
+@import './tokens.css';
+@import './textures.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--wine-dark);
+  color: var(--offwhite);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-color: var(--burgundy-deep);
+}
+
+/* Hide native cursor only on desktop when custom Roblox cursor is verified & active */
+html.custom-cursor-active,
+html.custom-cursor-active body,
+html.custom-cursor-active a,
+html.custom-cursor-active button,
+html.custom-cursor-active [role='button'],
+html.custom-cursor-active input[type='checkbox'],
+html.custom-cursor-active input[type='radio'],
+html.custom-cursor-active select {
+  cursor: none !important;
+}
+html.custom-cursor-active iframe,
+html.custom-cursor-active [data-native-cursor='true'] {
+  cursor: auto !important;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessible Keyboard Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--gold-antique);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Editorial Section Containers */
+.editorial-section {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  overflow-x: clip;
+  overflow-y: visible;
+  scroll-margin-top: 64px;
+}
+
+.editorial-container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.editorial-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.editorial-title {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0.45rem 0 0;
+}
+
+.editorial-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.editorial-handwriting {
+  font-family: var(--font-handwriting);
+  line-height: 1.3;
+}
+
+/* Vintage Stamp Button */
+.btn-vintage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.7rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1px solid currentColor;
+  background: transparent;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-vintage:hover {
+  transform: translateY(-2px);
+}
+
+.btn-vintage:active {
+  transform: translateY(0);
+}
+
+.btn-vintage--cream {
+  background: var(--offwhite);
+  color: var(--wine-dark);
+  border-color: var(--offwhite);
+}
+
+.btn-vintage--cream:hover {
+  background: var(--cream-warm);
+}
+
+.btn-vintage--burgundy {
+  background: var(--burgundy-deep);
+  color: var(--offwhite);
+  border-color: var(--burgundy-deep);
+}
+
+.btn-vintage--burgundy:hover {
+  background: var(--wine-dark);
+}
+
+.btn-vintage--outline-cream {
+  color: var(--offwhite);
+  border-color: rgba(255, 248, 239, 0.5);
+}
+
+.btn-vintage--outline-cream:hover {
+  background: rgba(255, 248, 239, 0.1);
+  border-color: var(--offwhite);
+}
+
+.btn-vintage--outline-burgundy {
+  color: var(--burgundy-deep);
+  border-color: rgba(84, 24, 32, 0.45);
+}
+
+.btn-vintage--outline-burgundy:hover {
+  background: rgba(84, 24, 32, 0.08);
+  border-color: var(--burgundy-deep);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--wine-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--crimson-muted);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-dusty);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
