@@ -2,11 +2,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /**
  * Exposes the exact files currently present inside `public/images` and `public/videos`
  * via `virtual:asset-manifest`, preventing 404 console errors for reserved / pending slots
- * while immediately activating any dropped-in files (e.g., our-bitmoji.webp or videos).
+ * while immediately activating any dropped-in files.
  */
 function assetManifestPlugin() {
   const virtualModuleId = 'virtual:asset-manifest'
@@ -31,10 +34,9 @@ function assetManifestPlugin() {
     },
     load(id) {
       if (id === resolvedVirtualModuleId) {
-        const root = process.cwd()
-        const images = readDirFiles(path.join(root, 'public', 'images'))
-        const videos = readDirFiles(path.join(root, 'public', 'videos'))
-        const audio = readDirFiles(path.join(root, 'public', 'audio'))
+        const images = readDirFiles(path.join(__dirname, 'public', 'images'))
+        const videos = readDirFiles(path.join(__dirname, 'public', 'videos'))
+        const audio = readDirFiles(path.join(__dirname, 'public', 'audio'))
         return `
           export const availableImages = new Set(${JSON.stringify(images)});
           export const availableVideos = new Set(${JSON.stringify(videos)});
@@ -43,7 +45,7 @@ function assetManifestPlugin() {
       }
     },
     configureServer(server) {
-      const publicDir = path.join(process.cwd(), 'public')
+      const publicDir = path.join(__dirname, 'public')
       server.watcher.add(publicDir)
       const invalidate = (file) => {
         if (file.startsWith(publicDir)) {
@@ -61,17 +63,10 @@ function assetManifestPlugin() {
 }
 
 export default defineConfig({
+  base: '/',
   plugins: [react(), assetManifestPlugin()],
   build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          vendor: ['react', 'react-dom'],
-          motion: ['framer-motion'],
-          icons: ['lucide-react'],
-        },
-      },
-    },
+    chunkSizeWarningLimit: 700,
   },
   server: {
     port: 5173,
